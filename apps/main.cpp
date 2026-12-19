@@ -6,7 +6,7 @@
 
 int main(int argc, char* argv[]) {
     if (argc < 3 || std::string_view(argv[1]) != "--docs") {
-        std::cerr << "Usage: search --docs <file.csv> [file.csv ...]\n";
+        std::cerr << "Usage: search --docs <file> [file ...]\n";
         return 1;
     }
 

@@ -1,13 +1,15 @@
 # Поисковик по документам
 
-Консольное приложение на C++17. Пока читает CSV и выводит документы в порядке загрузки.
+Консольное приложение на C++17. Пока читает CSV, JSON и Excel и выводит документы в порядке загрузки.
 
 ## Требования
 
-- CMake 3.14 и новее
+- CMake 3.15 и новее, Git и доступ к GitHub при первой сборке
 - Компилятор с поддержкой C++17
 
 ## Сборка
+
+CMake сам скачает nlohmann/json и OpenXLSX.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -19,20 +21,22 @@ cmake --build build --config Release
 Linux и macOS
 
 ```bash
-./build/apps/search --docs data/pets.csv
+./build/apps/search --docs data/pets.csv data/pets.json data/pets.xlsx
 ```
 
 Windows (MinGW)
 
 ```powershell
-.\build\apps\search.exe --docs data\pets.csv
+.\build\apps\search.exe --docs data\pets.csv data\pets.json data\pets.xlsx
 ```
 
 При сборке через Visual Studio исполняемый файл лежит в `build/apps/Release/`.
 
 После `--docs` можно указать несколько файлов через пробел.
-В первой строке CSV должны быть колонки `title` и `content` в любом порядке.
-Поля с запятыми нужно заключать в двойные кавычки.
+В первой строке CSV и первого листа Excel должны быть колонки `title` и `content` в любом порядке.
+В CSV поля с запятыми нужно заключать в двойные кавычки.
+
+В JSON ожидается массив объектов с полями `title` и `content`.
 
 ## Как добавить новый формат
 
