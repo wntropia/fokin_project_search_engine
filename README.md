@@ -1,6 +1,6 @@
 # Поисковик по документам
 
-Консольное приложение на C++17. Пока читает CSV, JSON и Excel и выводит документы в порядке загрузки.
+Консольное приложение на C++17. Ищет слова в содержимом документов из CSV, JSON и Excel.
 
 ## Требования
 
@@ -21,16 +21,22 @@ cmake --build build --config Release
 Linux и macOS
 
 ```bash
-./build/apps/search --docs data/pets.csv data/pets.json data/pets.xlsx
+./build/apps/search --docs data/pets.csv data/pets.json data/pets.xlsx --query "cat milk" --top 2
 ```
 
 Windows (MinGW)
 
 ```powershell
-.\build\apps\search.exe --docs data\pets.csv data\pets.json data\pets.xlsx
+.\build\apps\search.exe --docs data\pets.csv data\pets.json data\pets.xlsx --query "cat milk" --top 2
 ```
 
 При сборке через Visual Studio исполняемый файл лежит в `build/apps/Release/`.
+
+В `--query` передаётся запрос. Регистр и повторы слов в запросе не учитываются.
+Например, для запроса `cat CAT milk` в первом документе из `pets.csv` будет 5 совпадений, во втором одно.
+
+Документы сортируются по убыванию числа совпадений. При равенстве сохраняется исходный порядок.
+Параметр `--top K` ограничивает число результатов. Без него выводятся все документы с совпадениями.
 
 После `--docs` можно указать несколько файлов через пробел.
 В первой строке CSV и первого листа Excel должны быть колонки `title` и `content` в любом порядке.
