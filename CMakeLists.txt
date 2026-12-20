@@ -25,7 +25,7 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-add_library(search_lib src/reader.cpp src/csv.cpp src/json.cpp src/xlsx.cpp src/search.cpp)
+add_library(search_lib src/reader.cpp src/csv.cpp src/json.cpp src/xlsx.cpp src/search.cpp src/spellcheck.cpp)
 target_include_directories(search_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(search_lib PRIVATE nlohmann_json::nlohmann_json OpenXLSX::OpenXLSX)
 

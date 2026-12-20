@@ -2,7 +2,8 @@
 
 #include <algorithm>
 #include <cctype>
-#include <unordered_set>
+#include <unordered_map>
+#include <utility>
 
 namespace search {
     std::vector<std::string> tokenize(const std::string& text) {
@@ -25,21 +26,30 @@ namespace search {
         return words;
     }
 
-    std::vector<Result> findDocs(const std::vector<Document>& docs, const std::string& query,
-                                 std::size_t top) {
-        auto words = tokenize(query);
-        std::unordered_set<std::string> tokens(words.begin(), words.end());
+    std::vector<Result> findDocs(const std::vector<Document>& docs,
+                                 const std::vector<std::string>& words, std::size_t top) {
+        if (words.empty()) {
+            return {};
+        }
+
+        std::unordered_map<std::string, std::size_t> positions;
+        for (std::size_t i = 0; i < words.size(); ++i) {
+            positions[words[i]] = i;
+        }
 
         std::vector<Result> results;
         for (std::size_t i = 0; i < docs.size(); ++i) {
-            std::size_t total = 0;
-            for (const auto& word : tokenize(docs[i].content)) {
-                if (tokens.count(word)) {
-                    ++total;
+            auto tokens = tokenize(docs[i].content);
+            Result res{i, 0, tokens.size(), std::vector<std::size_t>(words.size())};
+            for (const auto& token : tokens) {
+                auto it = positions.find(token);
+                if (it != positions.end()) {
+                    ++res.counts[it->second];
+                    ++res.total;
                 }
             }
-            if (total > 0) {
-                results.push_back({i, total});
+            if (res.total > 0) {
+                results.push_back(std::move(res));
             }
         }
 
