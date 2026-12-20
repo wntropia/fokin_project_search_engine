@@ -10,7 +10,7 @@ namespace search {
         if (cell.value().type() == OpenXLSX::XLValueType::Empty) {
             return "";
         }
-        return cell.value().get<std::string>();
+        return cell.value().getString();
     }
 
     std::vector<Document> XlsxReader::read(const std::filesystem::path& path) const {

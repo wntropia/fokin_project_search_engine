@@ -76,4 +76,5 @@ total: 1 of 15 tokens (6.67%)
 
 1. Унаследовать новый класс от `DocumentReader` в `include/search/reader.hpp`.
 2. Реализовать метод `read` в отдельном файле в `src/` и добавить файл в `search_lib` в CMakeLists.txt.
-3. Добавить проверку расширения и вернуть соответствующий объект в `getReader` в `src/reader.cpp`.
+3. Создать объект нового класса и добавить его вместе с расширением
+      в таблицу `readers` в функции `getReader` в `src/reader.cpp`.

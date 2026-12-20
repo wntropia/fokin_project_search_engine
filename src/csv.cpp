@@ -1,4 +1,4 @@
-#include "search/reader.hpp"
+    #include "search/reader.hpp"
 
 #include <algorithm>
 #include <fstream>
@@ -76,6 +76,7 @@ namespace search {
             if (!line.empty() && line.back() == '\r') {
                 line.pop_back();
             }
+            if (line.empty()){continue;}
             auto row = parseRow(line);
             if (row.size() != header.size()) {
                 throw std::runtime_error("Wrong number of columns");
